@@ -1,5 +1,7 @@
 # शाही विवाह — Royal 3D Animated Wedding Website
 
+https://mrityunjaydwived.github.io/anamika-shivam-vivah/
+
 A mobile-first, strictly Hindi (Devanagari) 3D animated wedding website built with **Next.js (App Router) + TypeScript**, **Three.js / React Three Fiber / Drei**, **GSAP + Framer Motion + Lenis**, **Tailwind CSS**, **next-intl (`hi` only)**, **React Hook Form + Zod**, **Supabase**, and **Anthropic Claude API** ("मुंशी जी" AI assistant).
 
 ---
