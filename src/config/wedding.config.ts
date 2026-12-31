@@ -79,7 +79,7 @@ export const weddingConfig: WeddingConfig = {
       id: "akshat-garden",
       name: "अक्षत मैरिज गार्डन",
       address: "त्योंथर, जिला रीवा, मध्य प्रदेश 486220",
-      occasionHi: "शुभ तिलक (25 जनवरी) एवं शुभ विवाह (29 जनवरी रात्रि)",
+      occasionHi: "शुभ विवाह (29 जनवरी रात्रि)",
       lat: 24.9896,
       lng: 81.6352,
       mapUrl: "https://maps.google.com/?q=Akshat+Marriage+Garden+Teonthar+Rewa+MP",
@@ -99,21 +99,6 @@ export const weddingConfig: WeddingConfig = {
     },
   ],
   events: [
-    {
-      id: "tilak",
-      titleHi: "शुभ तिलक समारोह",
-      datetime: "2027-01-25T16:00:00+05:30",
-      endDatetime: "2027-01-25T21:00:00+05:30",
-      dateLabelHi: "सोमवार, 25 जनवरी 2027",
-      timeLabelHi: "सायं 4:00 बजे से",
-      tithiHi: "माघ कृष्ण तृतीया",
-      venueNameHi: "अक्षत मैरिज गार्डन, त्योंथर, रीवा (म.प्र.)",
-      dressCode: "पीला, सुनहरा या केसरिया पारंपरिक परिधान",
-      description:
-        "वैदिक मंत्रोच्चार, मंगल शंखनाद एवं बड़े-बुज़ुर्गों के आशीर्वाद के साथ पावन तिलक समारोह।",
-      ritualMeaning:
-        "तिलक समारोह दोनों परिवारों के परस्पर आदर, स्नेह और शुभ रिश्ते की मंगल स्वीकृति का पवित्र संस्कार है।",
-    },
     {
       id: "janeu",
       titleHi: "पावन जनेऊ संस्कार (उपनयन)",

@@ -19,22 +19,14 @@ import { launchRoyalFireworks } from "@/components/effects/RoyalFireworks";
 import { WeddingHero3D } from "@/components/wedding/WeddingHero3D";
 import { WeddingDecorations } from "@/components/wedding/WeddingDecorations";
 import { JaneuSanskarSection } from "@/components/wedding/JaneuSanskarSection";
+import { FloatingFlowerPetals } from "@/components/wedding/FloatingFlowerPetals";
+import { AnimatedDiya } from "@/components/wedding/WeddingDecorations";
+import { withBasePath } from "@/lib/assets";
 import { Tilt3DCard } from "./Tilt3DCard";
 import { Royal3DStage } from "./Royal3DStage";
 import { VenueMini3D } from "./VenueMini3D";
 
 function Ceremony3DArtifact({ id }: { id: string }) {
-  if (id === "tilak") {
-    return (
-      <div className="animate-float-3d flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-[#FF8C1A] to-[#FFD700] border-2 border-[#FFFDF7] shadow-[0_12px_24px_rgba(255,140,26,0.45)]">
-        <svg width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true">
-          <path d="M16 4 C19 9 19 12 16 15 C13 12 13 9 16 4Z" fill="#A31631" />
-          <path d="M8 17 H24 L21 25 C20 27 12 27 11 25 Z" fill="#FFFDF7" stroke="#A31631" strokeWidth="1.5" />
-          <circle cx="16" cy="21" r="2" fill="#A31631" />
-        </svg>
-      </div>
-    );
-  }
   if (id === "janeu") {
     return (
       <div className="animate-float-3d flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-[#A31631] via-[#D4AF37] to-[#FF8C1A] border-2 border-[#FFE27A] shadow-[0_12px_24px_rgba(163,22,49,0.4)]">
@@ -194,6 +186,145 @@ function Ceremony3DFlipCard({ event, index }: { event: EventItem; index: number 
   );
 }
 
+function BrideGroomAnimationCard() {
+  const [celebrate, setCelebrate] = useState(false);
+  const [dulhaSrc, setDulhaSrc] = useState(withBasePath("/images/dulha.webp"));
+  const [dulhanSrc, setDulhanSrc] = useState(withBasePath("/images/dulhan.webp"));
+
+  const handleCelebrate = () => {
+    royalAudio.playUiSound("petal");
+    setCelebrate(true);
+    launchRoyalFireworks(3);
+    window.setTimeout(() => setCelebrate(false), 1800);
+  };
+
+  return (
+    <motion.div
+      initial={{ y: 18 }}
+      whileInView={{ y: 0 }}
+      viewport={{ once: true }}
+      transition={{ duration: 0.45 }}
+      className="h-full"
+    >
+      <Tilt3DCard intensity={10} className="h-[435px]">
+        <div
+          onClick={handleCelebrate}
+          role="button"
+          tabIndex={0}
+          onKeyDown={(e) => {
+            if (e.key === "Enter" || e.key === " ") {
+              e.preventDefault();
+              handleCelebrate();
+            }
+          }}
+          aria-label="वर-वधू एनिमेशन — उत्सव के लिए टैप करें"
+          className="relative h-full w-full cursor-pointer rounded-3xl border-2 border-[#FFE27A] bg-gradient-to-b from-[#6B0B1E] via-[#9E1B32] to-[#741023] p-5 flex flex-col justify-between overflow-hidden shadow-2xl select-none"
+        >
+          {/* Animated Golden Aura & Rotating Mandala Ring */}
+          <motion.div
+            aria-hidden="true"
+            animate={{ scale: [1, 1.08, 1], opacity: [0.35, 0.65, 0.35] }}
+            transition={{ duration: 3.6, repeat: Infinity, ease: "easeInOut" }}
+            className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_48%,rgba(255,226,122,0.5)_0%,rgba(255,140,26,0.16)_48%,transparent_76%)]"
+          />
+          <motion.div
+            aria-hidden="true"
+            animate={{ rotate: 360 }}
+            transition={{ duration: 28, repeat: Infinity, ease: "linear" }}
+            className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 h-64 w-64 rounded-full border border-dashed border-[#FFE27A]/30"
+          />
+
+          <FloatingFlowerPetals scoped />
+
+          {/* Header Badge */}
+          <div className="relative z-10 flex items-center justify-between gap-2">
+            <span className="inline-flex items-center gap-1 rounded-full bg-gradient-to-r from-[#FFE27A] to-[#FF9E1B] px-3 py-1 text-[11px] font-bold text-[#741023] shadow-xs">
+              <Sparkles className="h-3 w-3" aria-hidden="true" />
+              वर-वधू झलक
+            </span>
+            <span className="text-[11px] font-bold tracking-wider text-[#FFE27A]">
+              29 जनवरी 2027
+            </span>
+          </div>
+
+          {/* Animated Groom & Bride Stage */}
+          <div className="relative z-10 grid grid-cols-2 gap-2.5 items-end my-auto py-2">
+            {/* Groom */}
+            <motion.div
+              animate={{ y: [0, -6, 0], rotate: [-1.2, 0.8, -1.2] }}
+              transition={{ duration: 3.8, repeat: Infinity, ease: "easeInOut" }}
+              className="relative overflow-hidden rounded-t-[80px] rounded-b-xl border border-[#FFE27A]/70 shadow-lg bg-[#4A0815]/50"
+            >
+              <img
+                src={dulhaSrc}
+                alt="वर शिवम त्रिपाठी"
+                onError={() => setDulhaSrc(withBasePath("/images/dulha-dulhan.jpg"))}
+                className="w-full h-44 object-cover object-top"
+                loading="lazy"
+                decoding="async"
+              />
+              <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#4A0815]/95 via-[#4A0815]/50 to-transparent py-1.5 text-center">
+                <span className="text-[11px] font-bold tracking-widest text-[#FFE27A]">
+                  शिवम
+                </span>
+              </div>
+            </motion.div>
+
+            {/* Bride */}
+            <motion.div
+              animate={{ y: [0, -6, 0], rotate: [1.2, -0.8, 1.2] }}
+              transition={{ duration: 3.8, repeat: Infinity, ease: "easeInOut", delay: 0.6 }}
+              className="relative overflow-hidden rounded-t-[80px] rounded-b-xl border border-[#FFE27A]/70 shadow-lg bg-[#4A0815]/50"
+            >
+              <img
+                src={dulhanSrc}
+                alt="वधू अनामिका शर्मा"
+                onError={() => setDulhanSrc(withBasePath("/images/dulha-dulhan.jpg"))}
+                className="w-full h-44 object-cover object-top"
+                loading="lazy"
+                decoding="async"
+              />
+              <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#4A0815]/95 via-[#4A0815]/50 to-transparent py-1.5 text-center">
+                <span className="text-[11px] font-bold tracking-widest text-[#FFE27A]">
+                  अनामिका
+                </span>
+              </div>
+            </motion.div>
+
+            {/* Center Animated Varmala Heart Crest */}
+            <motion.div
+              aria-hidden="true"
+              animate={
+                celebrate
+                  ? { scale: [1, 1.45, 1.1, 1.35, 1], rotate: [0, -10, 10, 0] }
+                  : { scale: [1, 1.14, 1] }
+              }
+              transition={{ duration: celebrate ? 0.9 : 2.2, repeat: celebrate ? 0 : Infinity }}
+              className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-20 flex h-11 w-11 items-center justify-center rounded-full border-2 border-[#FFE27A] bg-gradient-to-br from-[#FF8C1A] to-[#A31631] text-[#FFFDF7] shadow-[0_0_20px_rgba(255,226,122,0.7)]"
+            >
+              <span className="text-lg leading-none">&hearts;</span>
+            </motion.div>
+          </div>
+
+          {/* Footer Info & Interactive Prompt */}
+          <div className="relative z-10 space-y-2 pt-2 border-t border-[#FFE27A]/35 text-center">
+            <div className="flex items-center justify-center gap-2">
+              <AnimatedDiya className="h-6 w-6 shrink-0" />
+              <p className="font-[family-name:var(--font-rozha)] text-lg text-[#FFE27A]">
+                अनामिका &hearts; शिवम
+              </p>
+              <AnimatedDiya className="h-6 w-6 shrink-0" />
+            </div>
+            <p className="font-[family-name:var(--font-tiro)] text-xs text-[#FFFDF7]/90">
+              {celebrate ? "मंगल पुष्प वर्षा एवं शुभकामनाएं!" : "पुष्प वर्षा एवं आतिशबाज़ी के लिए टैप करें"}
+            </p>
+          </div>
+        </div>
+      </Tilt3DCard>
+    </motion.div>
+  );
+}
+
 export function InvitationCardExperience() {
   const { couple, events, venues, travelRoutes, coordinators } = weddingConfig;
   const [activeMapId, setActiveMapId] = useState(venues[0].id);
@@ -272,8 +403,9 @@ export function InvitationCardExperience() {
             </h2>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <BrideGroomAnimationCard />
             {events.map((ev, idx) => (
-              <Ceremony3DFlipCard key={ev.id} event={ev} index={idx} />
+              <Ceremony3DFlipCard key={ev.id} event={ev} index={idx + 1} />
             ))}
           </div>
         </section>
